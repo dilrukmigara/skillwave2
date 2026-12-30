@@ -64,7 +64,7 @@ export function Hero() {
             <Button
               size="lg"
               variant="outline"
-              onClick={() => scrollToSection("contact")}
+              onClick={() => window.location.assign("/register")}
               className="border-2 border-[#183d64] dark:border-emerald-500 text-[#183d64] dark:text-emerald-400 hover:bg-[#183d64] dark:hover:bg-emerald-500 hover:text-white dark:hover:text-white text-lg px-8 py-6 transition-all duration-300 cursor-pointer"
             >
               Join Now

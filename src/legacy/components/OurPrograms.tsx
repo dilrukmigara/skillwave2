@@ -8,7 +8,7 @@ export const PROGRAMS = [
     id: "robo-iot",
     route: "/robo-iot",
     category: "Technology",
-    difficulty: "Intermediate",
+    difficulty: "Beginner",
     difficultyColor: "bg-orange-50 text-orange-700 border-orange-200",
     title: "Robotics & Internet of Things",
     short: "ROBO IOT",
@@ -32,7 +32,7 @@ export const PROGRAMS = [
       { step: "02", title: "IoT Networks & Protocols", sub: "Connectivity" },
       { step: "03", title: "Robotics Capstone Project", sub: "Real-world Build" },
     ],
-    tags: ["Arduino", "Raspberry Pi", "MQTT", "ESP32", "Automation"],
+    tags: ["ESP32", "Robotics", "MQTT", "Arduino", "Automation"],
     careers: ["IoT Engineer", "Embedded Engineer", "Automation Engineer"],
     stats: { students: "80+", rating: "4.8", completion: "92%" },
   },
@@ -109,10 +109,17 @@ type CourseSummary = Pick<typeof PROGRAMS[number],
 const COURSES: CourseSummary[] = [
   {
     id: "fit", route: "/fit", category: "IT Foundations", difficulty: "All levels",
-    title: "Foundations of Information Technology",
-    description: "Build your IT foundation through three structured levels, from the essentials to practical technical skills.",
+    title: "Fundamentals of Information Technology",
+    description: "Build your IT foundation through four structured levels, from the essentials to practical technical skills.",
     icon: Laptop, tags: ["IT Essentials", "Practical Skills", "Projects"],
-    detail: "3 learning levels", cover: "from-emerald-950 to-teal-700", label: "Start with the foundations",
+    detail: "4 levels · 10 months", cover: "from-emerald-950 to-teal-700", label: "Start with the foundations",
+  },
+  {
+    id: "ai-40-plus", route: "/ai-40-plus", category: "AI 40+", difficulty: "Beginner",
+    title: "AI 40+",
+    description: "Learn ChatGPT, Gemini and Claude in Sinhala. Practise everyday tasks on your smartphone with personal guidance.",
+    icon: Bot, tags: ["Sinhala", "Smartphone", "LKR 5,000"],
+    detail: "5 days · 15 hours", cover: "from-indigo-950 to-violet-700", label: "AI for everyday life",
   },
   ...PROGRAMS.map((prog, index) => ({
     ...prog,
@@ -175,7 +182,7 @@ export function OurPrograms() {
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-300">Start with the fundamentals or explore a specialist path. Find the skills you want to build.</p>
         </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {COURSES.map(course => <ProgramCard key={course.id} course={course} />)}
         </div>
       </div>

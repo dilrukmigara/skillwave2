@@ -15,9 +15,9 @@ export function Footer() {
   ];
 
   const courses = [
-    { label: "Beginner Level", href: "/#levels" },
-    { label: "Intermediate Level", href: "/#levels" },
-    { label: "Advanced Level", href: "/#levels" },
+    { label: "FIT", href: "/fit" },
+    { label: "Robotics & IoT", href: "/robo-iot" },
+    { label: "AI 40+", href: "/ai-40-plus" },
   ];
 
   const socialLinks = [

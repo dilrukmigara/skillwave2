@@ -64,7 +64,7 @@ export function Navbar() {
               </button>
             )}
             <Button asChild
-              className="bg-gradient-to-r from-[#305a49] to-[#183d64] hover:opacity-90 cursor-pointer text-white"><Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>Join Now</Link></Button>
+              className="bg-gradient-to-r from-[#305a49] to-[#183d64] hover:opacity-90 cursor-pointer text-white"><Link href="/register" onClick={() => setIsMobileMenuOpen(false)}>Join Now</Link></Button>
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
@@ -91,7 +91,7 @@ export function Navbar() {
               <Link key={item.label} href={item.path} onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-gray-700 dark:text-gray-200 hover:text-emerald-600 font-medium">{item.label}</Link>
             ))}
             <Button asChild
-              className="w-full bg-gradient-to-r from-[#305a49] to-[#183d64] hover:opacity-90 cursor-pointer text-white"><Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>Join Now</Link></Button>
+              className="w-full bg-gradient-to-r from-[#305a49] to-[#183d64] hover:opacity-90 cursor-pointer text-white"><Link href="/register" onClick={() => setIsMobileMenuOpen(false)}>Join Now</Link></Button>
           </div>
         </div>
       )}

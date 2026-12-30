@@ -17,7 +17,7 @@ for (const [path, title] of [
     assert.match(r.headers.get("x-robots-tag"), /noindex/);
     const html = await r.text();
     assert.ok(html.includes(title));
-    assert.ok(html.includes("Sign-in is being prepared"));
+    assert.ok(html.includes(path === "/register" ? "Registration is temporarily unavailable" : "Sign-in is being prepared"));
     assert.match(html, /<button[^>]*disabled/);
   });
 }
@@ -45,5 +45,12 @@ test("invalid confirmation and recovery callbacks cannot redirect to a foreign s
     const r = await fetch(origin + path, { redirect: "manual" });
     assert.equal(new URL(r.headers.get("location"), origin).origin, origin);
     assert.equal(new URL(r.headers.get("location"), origin).pathname, "/login");
+  }
+});
+test("course registration preselects only known preferences", async () => {
+  for (const id of ["fit", "ai-40-plus", "robo-iot", "constructor"]) {
+    const html = await (await fetch(origin + "/register?course=" + id)).text();
+    const selected = html.match(/<option[^>]*selected[^>]*>/)?.[0];
+    assert.ok(selected?.includes('value="' + (id === "constructor" ? "" : id) + '"'));
   }
 });

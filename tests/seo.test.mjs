@@ -4,7 +4,8 @@ const origin = process.env.TEST_ORIGIN || 'http://localhost:3000';
 const canonical = process.env.NEXT_PUBLIC_SITE_URL || 'https://skillwave2.vercel.app';
 const pages = [
   ['/', 'Empowering the Next Generation', 'Practical IT Courses'],
-  ['/fit', 'Information Technology', 'Foundations of Information Technology'],
+  ['/ai-40-plus', 'AI 40+', 'AI 40+'],
+  ['/fit', 'Information Technology', 'Fundamentals of Information Technology'],
   ['/robo-iot', 'Robotics', 'Robotics'],
   ['/devops', 'DevOps', 'DevOps Leadership'],
   ['/web-master', 'Web Master', 'Full-Stack Web Development'],

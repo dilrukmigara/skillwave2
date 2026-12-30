@@ -1,4 +1,5 @@
 "use server";
+import { programmeId } from "@/lib/programmes";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -55,6 +56,8 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
 export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   if (!hasSupabase() || !staffCreationEnabled()) return unavailable;
   const email = emailValue(form.get("email"));
+  const course = programmeId(form.get("course"));
+  if (form.get("course") && !course) return { error: "Select a listed course or choose later." };
   const full_name = String(form.get("full_name") || "").trim();
   const password = String(form.get("password") || "");
   if (!email || full_name.length < 2 || full_name.length > 100)
@@ -64,7 +67,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   // Temporary no-verification registration. Never update an existing identity or accept roles from the form.
   const admin = createAdminClient();
   const { error } = await admin.auth.admin.createUser({
-    email, password, email_confirm: true, user_metadata: { full_name },
+    email, password, email_confirm: true, user_metadata: course ? { full_name, course } : { full_name },
   });
   if (error) return { error: "Unable to create an account. If already registered, sign in or contact SkillWave." };
   redirect("/login?notice=registered");

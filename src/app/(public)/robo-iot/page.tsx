@@ -1,4 +1,6 @@
-import { RoboIoTPage } from "@/legacy/pages/RoboIoTPage";
+import { CourseOverview } from "@/components/CourseOverview";
+import { programmes } from "@/lib/programmes";
 import { pageMetadata } from "@/lib/site";
-export const metadata = pageMetadata('Robotics & Internet of Things', 'Learn robotics and IoT through practical projects with Arduino, ESP32, sensors and connected devices at SkillWave Academy.', '/robo-iot');
-export default function Page() { return <RoboIoTPage />; }
+const id = "robo-iot";
+export const metadata = pageMetadata(programmes[id].title, programmes[id].intro, "/" + id);
+export default function Page() { return <CourseOverview id={id} />; }

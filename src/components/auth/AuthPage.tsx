@@ -6,7 +6,7 @@ import { staffCreationEnabled } from "@/lib/supabase/admin";
 import { hasSupabase } from "@/lib/supabase/config";
 import type { Role } from "@/lib/roles";
 const notices: Record<string, string> = {
-  registered: "Account created. Sign in with your email and password.",
+  registered: "Account created. Sign in and request your batch in the student dashboard. Your place is confirmed after approval.",
   verify: "Confirm your email before signing in.",
   "password-updated":
     "Your password has been updated. Sign in with your new password.",
@@ -17,10 +17,12 @@ export function AuthPage({
   role = "student",
   mode = "login",
   notice,
+  course,
 }: {
   role?: Role;
   mode?: "login" | "register" | "forgot" | "reset";
   notice?: string;
+  course?: string;
 }) {
   const title =
     mode === "register"
@@ -75,7 +77,7 @@ export function AuthPage({
           <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
           <p className="mb-8 mt-3 text-slate-500">
             {mode === "register"
-              ? "Create your student account with your name, email and password."
+              ? "1. Create your account. 2. Sign in. 3. Choose an open batch and request enrollment."
               : mode === "forgot"
                 ? "We’ll email you a link to reset your password."
                 : role === "student"
@@ -90,7 +92,7 @@ export function AuthPage({
               {notices[notice]}
             </p>
           )}
-          {mode === "register" ? <SignupForm enabled={hasSupabase() && staffCreationEnabled()} /> : <AuthForm mode={mode} role={role} enabled={hasSupabase()} />}
+          {mode === "register" ? <SignupForm course={course} enabled={hasSupabase() && staffCreationEnabled()} /> : <AuthForm mode={mode} role={role} enabled={hasSupabase()} />}
           <div className="mt-7 text-center text-sm">
             {mode === "login" && role === "student" ? (
               <>

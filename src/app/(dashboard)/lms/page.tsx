@@ -1,3 +1,4 @@
+import { programmeId, programmes } from "@/lib/programmes";
 import { requireUser } from "@/lib/auth";
 import { Workspace, Panel, Empty, Badge } from "@/components/lms/Workspace";
 import { ActionForm } from "@/components/lms/ActionForm";
@@ -15,6 +16,18 @@ export default async function Page() {
   const courses = c.data as Course[],
     batches = b.data as Batch[],
     enrollments = e.data as Enrollment[];
+  const preferred = programmeId(user.user_metadata?.course);
+  const aliases = {
+    fit: /\bfit\b|(?:foundations|fundamentals) of information technology/i,
+    "robo-iot": /robotics|\biot\b|internet of things/i,
+    "ai-40-plus": /\bai\s*40|artificial intelligence.*40/i,
+  };
+  const matches = (batch: Batch) => !!preferred && aliases[preferred].test(
+    courses.find(course => course.id === batch.course_id)?.title ?? ""
+  );
+  const open = batches.filter(batch => batch.enrollment_open &&
+    courses.some(course => course.id === batch.course_id));
+  open.sort((a, b) => Number(matches(b)) - Number(matches(a)));
   return (
     <Workspace role="student" name={name}>
       <div className="rounded-2xl bg-gradient-to-r from-[#305a49] to-[#183d64] p-7 text-white">
@@ -29,6 +42,13 @@ export default async function Page() {
           approval
         </p>
       </div>
+      {preferred && <aside className="rounded-2xl bg-emerald-50 p-5 text-emerald-950">
+        <strong>Course of interest · {programmes[preferred].title}</strong>
+        <p className="mt-2">{open.some(matches) ? "Matching batches are listed first. Choose a batch below to request a place." :
+          "No matching open batch is listed right now. Check your enrollments or contact us about the next intake."}</p>
+        <a href={"/" + preferred} className="mr-5 underline">Course details</a>
+        <a href="/#contact" className="underline">Contact SkillWave</a>
+      </aside>}
       <Panel title="My enrollments">
         {!enrollments.length ? (
           <Empty>
@@ -67,11 +87,7 @@ export default async function Page() {
       </Panel>
       <Panel title="Find your next batch">
         <div className="grid gap-4 sm:grid-cols-2">
-          {batches
-            .filter(
-              (b) =>
-                b.enrollment_open && courses.some((c) => c.id === b.course_id),
-            )
+          {open
             .map((batch) => {
               const enrollment = enrollments.find(
                 (e) => e.batch_id === batch.id,
@@ -105,9 +121,7 @@ export default async function Page() {
               );
             })}
         </div>
-        {!batches.some(
-          (b) => b.enrollment_open && courses.some((c) => c.id === b.course_id),
-        ) && <Empty>New batches will appear here when enrollment opens.</Empty>}
+        {!open.length && <Empty>New batches will appear here when enrollment opens.</Empty>}
       </Panel>
     </Workspace>
   );

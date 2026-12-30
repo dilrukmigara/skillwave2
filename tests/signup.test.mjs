@@ -14,6 +14,7 @@ function fixture(fail = false, configured = true) {
     '@/lib/supabase/admin': {staffCreationEnabled:()=>configured,createAdminClient:()=>({auth:{admin:{createUser:async args=>{calls.push(args);return {error:fail ? {message:'duplicate'} : null};}}}})},
     '@/lib/supabase/config': { hasSupabase: () => true },
     '@/lib/roles': roles,
+    '@/lib/programmes': run('src/lib/programmes.ts',()=>{}),
   })[name]);
   return {calls, submit: values => { const form = new FormData(); for (const [k,v] of Object.entries(values)) form.set(k,v); return actions.signUp({},form); }};
 }
@@ -34,4 +35,14 @@ test('invalid inputs never reach the privileged API',async()=>{
 });
 test('registration is unavailable without the server credential',async()=>{
  const f=fixture(false,false);assert.ok((await f.submit(valid)).error);assert.equal(f.calls.length,0);
+});
+test('registration stores only known course preferences and never takes a batch or role from the form',async()=>{
+ for (const course of ['fit','robo-iot','ai-40-plus']) {
+  const f=fixture();
+  await assert.rejects(f.submit({...valid,course,role:'superadmin',batch_id:'fake'}),/notice=registered/);
+  assert.equal(JSON.stringify(f.calls[0].user_metadata),JSON.stringify({full_name:valid.full_name,course}));
+ }
+ for (const course of ['constructor','unknown','__proto__']) {
+  const f=fixture();assert.ok((await f.submit({...valid,course})).error);assert.equal(f.calls.length,0);
+ }
 });
